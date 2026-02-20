@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JG Oficial | Clan Free Fire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- EmailJS (opcional, para respaldo) -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // ⚠️ OPCIONAL: Si quieres EmailJS como respaldo, REEMPLAZA ESTO CON TU USER ID DE EMAILJS
+            // emailjs.init('TU_USER_ID_DE_EMAILJS');
+        })();
+    </script>
+    
+    <style>
+        :root {
+            --bg: #08080c;
+            --bg-secondary: #0f0f15;
+            --fg: #ffffff;
+            --fg-muted: #9ca3af;
+            --accent: #ff6b00;
+            --accent-glow: rgba(255, 107, 0, 0.4);
+            --gold: #ffd700;
+            --card: rgba(18, 18, 25, 0.85);
+            --border: rgba(255, 107, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 107, 0, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(255, 215, 0, 0.08), transparent),
+                linear-gradient(180deg, var(--bg) 0%, var(--bg-secondary) 100%);
+        }
+
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(255, 107, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 107, 0, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, black, transparent);
+        }
+
+        #particles-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .nav-container {
+            backdrop-filter: blur(20px);
+            background: rgba(8, 8, 12, 0.8);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container.scrolled {
+            background: rgba(8, 8, 12, 0.95);
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--fg-muted);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s ease;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--fg);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #ff8c00);
+            color: white;
+            font-weight: 600;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px var(--accent-glow);
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--fg);
+            font-weight: 600;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            background: rgba(255, 107, 0, 0.1);
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 107, 0, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px var(--accent-glow);
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        .stat-value {
+            background: linear-gradient(135deg, var(--fg), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--bg);
+            flex-shrink: 0;
+        }
+
+        .rank-badge {
+            background: linear-gradient(135deg, var(--accent), #ff8c00);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .rule-item {
+            border-left: 3px solid var(--accent);
+            padding-left: 1.5rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .rule-item:hover {
+            border-color: var(--gold);
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 8, 12, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-menu .nav-link {
+            font-size: 1.5rem;
+        }
+
+        .hamburger {
+            width: 30px;
+            height: 20px;
+            position: relative;
+            cursor: pointer;
+            display: none;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--fg);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger span:nth-child(1) { top: 0; }
+        .hamburger span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+        .hamburger span:nth-child(3) { bottom: 0; }
+
+        .hamburger.active span:nth-child(1) {
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            bottom: 50%;
+            transform: translateY(50%) rotate(-45deg);
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            .nav-desktop {
+                display: none;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .tournament-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-upcoming {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--gold);
+        }
+
+        .status-registration {
+            background: rgba(255, 107, 0, 0.2);
+            color: var(--accent);
+        }
+
+        *:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .logo-text {
+            position: relative;
+        }
+
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+            background-size: 200% 100%;
+            animation: logoShine 3s ease-in-out infinite;
+        }
+
+        @keyframes logoShine {
+            0%, 100% { background-position: -200% 0; }
+            50% { background-position: 200% 0; }
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        .loading-bar {
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+            background-size: 200% 100%;
+            animation: loadingSlide 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loadingSlide {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        input, textarea {
+            font-family: inherit;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            border: 3px solid rgba(255, 107, 0, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid var(--accent);
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="grid-overlay"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="nav-container fixed top-0 left-0 right-0 z-50" id="navbar">
+        <div class="loading-bar"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <a href="#" class="flex items-center gap-3" onclick="navigateTo('home'); return false;">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-gradient-to-br from-orange-500 to-yellow-500 flex items-center justify-center">
+                        <span class="font-display font-bold text-lg sm:text-xl text-black">JG</span>
+                    </div>
+                    <span class="font-display font-bold text-lg sm:text-xl logo-text">JG Oficial</span>
+                </a>
+
+                <div class="nav-desktop hidden md:flex items-center gap-1">
+                    <button class="nav-link active" data-page="home" onclick="navigateTo('home')">Inicio</button>
+                    <button class="nav-link" data-page="tournaments" onclick="navigateTo('tournaments')">Torneos</button>
+                    <button class="nav-link" data-page="members" onclick="navigateTo('members')">Miembros</button>
+                    <button class="nav-link" data-page="ranking" onclick="navigateTo('ranking')">Ranking</button>
+                    <button class="nav-link" data-page="news" onclick="navigateTo('news')">Noticias</button>
+                    <button class="nav-link" data-page="about" onclick="navigateTo('about')">Nosotros</button>
+                    <button class="nav-link" data-page="rules" onclick="navigateTo('rules')">Reglas</button>
+                    <button class="nav-link" data-page="contact" onclick="navigateTo('contact')">Contacto</button>
+                </div>
+
+                <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="nav-link" data-page="home" onclick="navigateTo('home'); closeMobileMenu()">Inicio</button>
+        <button class="nav-link" data-page="tournaments" onclick="navigateTo('tournaments'); closeMobileMenu()">Torneos</button>
+        <button class="nav-link" data-page="members" onclick="navigateTo('members'); closeMobileMenu()">Miembros</button>
+        <button class="nav-link" data-page="ranking" onclick="navigateTo('ranking'); closeMobileMenu()">Ranking</button>
+        <button class="nav-link" data-page="news" onclick="navigateTo('news'); closeMobileMenu()">Noticias</button>
+        <button class="nav-link" data-page="about" onclick="navigateTo('about'); closeMobileMenu()">Nosotros</button>
+        <button class="nav-link" data-page="rules" onclick="navigateTo('rules'); closeMobileMenu()">Reglas</button>
+        <button class="nav-link" data-page="contact" onclick="navigateTo('contact'); closeMobileMenu()">Contacto</button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-20 sm:pt-24">
+        
+        <!-- HOME PAGE -->
+        <section id="page-home" class="page active">
+            <div class="relative min-h-[90vh] flex items-center justify-center px-4 overflow-hidden">
+                <div class="glow-orb w-64 h-64 bg-orange-500 -top-20 -left-20" style="animation-delay: 0s;"></div>
+                <div class="glow-orb w-48 h-48 bg-yellow-500 bottom-20 right-10" style="animation-delay: -4s;"></div>
+                
+                <div class="max-w-4xl mx-auto text-center relative z-10">
+                    <div class="reveal visible">
+                        <span class="inline-block px-4 py-2 rounded-full border border-orange-500/30 bg-orange-500/10 text-orange-400 text-sm font-medium mb-6">
+                            Clan Nivel 1 - Free Fire
+                        </span>
+                    </div>
+                    
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold mb-6 reveal visible reveal-delay-1">
+                        <span class="text-white">JG</span>
+                        <span class="bg-gradient-to-r from-orange-500 to-yellow-500 bg-clip-text text-transparent"> Oficial</span>
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-gray-400 mb-8 max-w-2xl mx-auto reveal visible reveal-delay-2">
+                        Un clan nuevo con grandes ambiciones. Unidos por la pasion de Free Fire, 
+                        construimos algo grande desde cero.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center reveal visible reveal-delay-3">
+                        <button class="btn-primary" onclick="navigateTo('contact')">Unirse al Clan</button>
+                        <button class="btn-secondary" onclick="navigateTo('about')">Conocer Mas</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="py-16 px-4 border-y border-orange-500/10">
+                <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center reveal">
+                        <div class="font-display text-3xl sm:text-4xl font-bold stat-value">50</div>
+                        <div class="text-gray-400 mt-2">Miembros</div>
+                    </div>
+                    <div class="text-center reveal reveal-delay-1">
+                        <div class="font-display text-3xl sm:text-4xl font-bold stat-value">1</div>
+                        <div class="text-gray-400 mt-2">Nivel Clan</div>
+                    </div>
+                    <div class="text-center reveal reveal-delay-2">
+                        <div class="font-display text-3xl sm:text-4xl font-bold stat-value">3</div>
+                        <div class="text-gray-400 mt-2">Torneos</div>
+                    </div>
+                    <div class="text-center reveal reveal-delay-3">
+                        <div class="font-display text-3xl sm:text-4xl font-bold stat-value">24/7</div>
+                        <div class="text-gray-400 mt-2">Activo</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Info Cards -->
+            <div class="py-20 px-4">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-center mb-12 reveal">
+                        Por que unirte a <span class="text-orange-500">JG Oficial</span>?
+                    </h2>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="card p-6 reveal">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500/20 to-yellow-500/20 flex items-center justify-center mb-4">
+                                <svg class="w-7 h-7 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-lg font-semibold mb-2">Comunidad Activa</h3>
+                            <p class="text-gray-400 text-sm">Jugadores comprometidos que buscan crecer juntos y formar un equipo solido.</p>
+                        </div>
+                        
+                        <div class="card p-6 reveal reveal-delay-1">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500/20 to-yellow-500/20 flex items-center justify-center mb-4">
+                                <svg class="w-7 h-7 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-lg font-semibold mb-2">Torneos Regulares</h3>
+                            <p class="text-gray-400 text-sm">Organizamos torneos internos para practicar y mejorar nuestras habilidades.</p>
+                        </div>
+                        
+                        <div class="card p-6 reveal reveal-delay-2">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500/20 to-yellow-500/20 flex items-center justify-center mb-4">
+                                <svg class="w-7 h-7 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-lg font-semibold mb-2">Ambiente Sano</h3>
+                            <p class="text-gray-400 text-sm">Cero toxicidad. Respeto y buena onda son la base de nuestro clan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="py-20 px-4">
+                <div class="max-w-4xl mx-auto card p-8 sm:p-12 text-center reveal">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Listo para unirte?</h2>
+                    <p class="text-gray-400 mb-6">
+                        Estamos reclutando jugadores activos. No necesitas ser pro, 
+                        solo tener ganas de mejorar.
+                    </p>
+                    <button class="btn-primary" onclick="navigateTo('contact')">Contactar Ahora</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOURNAMENTS PAGE -->
+        <section id="page-tournaments" class="page">
+            <div class="py-12 px-4">
+                <div class="max-w-6xl mx-auto">
+                    <div class="mb-12 reveal">
+                        <h1 class="font-display text-3xl sm:text-4xl font-bold mb-4">Torneos</h1>
+                        <p class="text-gray-400">Eventos y competencias del clan</p>
+                    </div>
+
+                    <div class="card p-6 sm:p-8 mb-8 reveal">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                            <div>
+                                <span class="tournament-status status-registration">Inscripciones Abiertas</span>
+                            </div>
+                            <div class="text-sm text-gray-400">
+                                <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                25 Enero 2025
+                            </div>
+                        </div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold mb-3">Primera Copa JG Oficial</h2>
+                        <p class="text-gray-400 mb-6">
+                            Nuestro primer torneo interno. Modalidad Squad, mapas aleatorios. 
+                            Premios en diamantes para los ganadores.
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+                            <div>
+                                <div class="text-gray-500">Modalidad</div>
+                                <div class="font-semibold">Squad</div>
+                            </div>
+                            <div>
+                                <div class="text-gray-500">Equipos</div>
+                                <div class="font-semibold">8 maximo</div>
+                            </div>
+                            <div>
+                                <div class="text-gray-500">Premio</div>
+                                <div class="font-semibold text-yellow-500">500 Diamantes</div>
+                            </div>
+                            <div>
+                                <div class="text-gray-500">Inscritos</div>
+                                <div class="font-semibold text-orange-500">3/8 equipos</div>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-800">
+                            <button class="btn-primary">Inscribir Equipo</button>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display text-xl font-bold mb-6 reveal">Historial</h3>
+                    <div class="space-y-4">
+                        <div class="card p-5 reveal reveal-delay-1">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <h4 class="font-semibold mb-1">Partida Amistosa #1</h4>
+                                    <p class="text-sm text-gray-400">Squad vs Squad contra Clan EliteGaming</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-sm text-green-500 font-medium">Victoria</span>
+                                    <span class="text-xs text-gray-500">Enero 2025</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card p-5 reveal reveal-delay-2">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <h4 class="font-semibold mb-1">Entrenamiento Tactico</h4>
+                                    <p class="text-sm text-gray-400">Practica de landing y rotaciones</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-sm text-blue-500 font-medium">Completado</span>
+                                    <span class="text-xs text-gray-500">Enero 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEMBERS PAGE -->
+        <section id="page-members" class="page">
+            <div class="py-12 px-4">
+                <div class="max-w-6xl mx-auto">
+                    <div class="mb-12 reveal">
+                        <h1 class="font-display text-3xl sm:text-4xl font-bold mb-4">Miembros</h1>
+                        <p class="text-gray-400">Conoce al equipo de JG Oficial (50 integrantes)</p>
+                    </div>
+
+                    <!-- Lider -->
+                    <div class="mb-8 reveal">
+                        <h3 class="font-display text-lg font-semibold mb-4 text-orange-500">Lider del Clan</h3>
+                        <div class="card p-6 flex items-center gap-5">
+                            <div class="member-avatar">JH</div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-3 mb-1">
+                                    <h4 class="font-display font-bold text-lg">jhendy</h4>
+                                    <span class="rank-badge">Lider</span>
+                                    <span class="text-xs text-gray-500">#001</span>
+                                </div>
+                                <p class="text-gray-400 text-sm">Fundadora del clan. Estratega principal.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lider Interino -->
+                    <div class="mb-8 reveal reveal-delay-1">
+                        <h3 class="font-display text-lg font-semibold mb-4 text-yellow-500">Lider Interino</h3>
+                        <div class="card p-6 flex items-center gap-5">
+                            <div class="member-avatar">EG</div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-3 mb-1">
+                                    <h4 class="font-display font-bold text-lg">EG BOSS505</h4>
+                                    <span class="rank-badge">Lider Interino</span>
+                                    <span class="text-xs text-gray-500">#002</span>
+                                </div>
+                                <p class="text-gray-400 text-sm">Coordinador de actividades y torneos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Decanos -->
+                    <div class="mb-8 reveal reveal-delay-2">
+                        <h3 class="font-display text-lg font-semibold mb-4 text-orange-300">Decanos</h3>
+                        <div class="grid sm:grid-cols-3 gap-4" id="deans-container">
+                            <!-- Los decanos se agregarán dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Miembros (006-050) -->
+                    <div class="reveal reveal-delay-3">
+                        <h3 class="font-display text-lg font-semibold mb-4">Miembros</h3>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="members-grid">
+                        </div>
+                    </div>
+
+                    <div class="mt-12 card p-6 text-center reveal">
+                        <p class="text-gray-400 mb-4">Quieres aparecer aqui?</p>
+                        <button class="btn-primary" onclick="navigateTo('contact')">Solicitar Ingreso</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RANKING PAGE -->
+        <section id="page-ranking" class="page">
+            <div class="py-12 px-4">
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-12 reveal">
+                        <h1 class="font-display text-3xl sm:text-4xl font-bold mb-4">Ranking Interno</h1>
+                        <p class="text-gray-400">Los mejores de la temporada</p>
+                    </div>
+                    
+                    <!-- Top 3 -->
+                    <div class="grid md:grid-cols-3 gap-6 mb-12">
+                        <div class="card p-6 text-center order-1 md:order-none reveal reveal-delay-1">
+                            <div class="text-4xl mb-2">🥈</div>
+                            <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center font-display font-bold text-xl mb-3">EG</div>
+                            <h3 class="font-display font-bold">EG BOSS505</h3>
+                            <p class="text-orange-400 font-semibold">1,250 Pts</p>
+                        </div>
+                        <div class="card p-8 text-center border-yellow-500/50 relative overflow-hidden order-0 md:order-none md:-mt-4 reveal">
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-500 to-orange-500"></div>
+                            <div class="text-5xl mb-2">👑</div>
+                            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center font-display font-bold text-2xl mb-3 text-black">JH</div>
+                            <h3 class="font-display font-bold text-xl">jhendy</h3>
+                            <p class="text-yellow-400 font-bold text-lg">1,890 Pts</p>
+                        </div>
+                        <div class="card p-6 text-center order-2 md:order-none reveal reveal-delay-2">
+                            <div class="text-4xl mb-2">🥉</div>
+                            <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-orange-700 to-orange-900 flex items-center justify-center font-display font-bold text-xl mb-3">D1</div>
+                            <h3 class="font-display font-bold">Decano_1</h3>
+                            <p class="text-orange-400 font-semibold">980 Pts</p>
+                        </div>
+                    </div>
+
+                    <!-- Tabla -->
+                    <div class="card overflow-hidden reveal">
+                        <div class="p-4 border-b border-gray-800 bg-gray-900/50">
+                            <h3 class="font-display font-bold">Tabla General</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="text-left text-gray-500 border-b border-gray-800 text-xs uppercase tracking-wider">
+                                        <th class="p-4 w-12">#</th>
+                                        <th class="p-4">Jugador</th>
+                                        <th class="p-4 text-center">Código</th>
+                                        <th class="p-4 text-center">Booyah</th>
+                                        <th class="p-4 text-center">Kills</th>
+                                        <th class="p-4 text-right">Puntos</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ranking-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWS PAGE -->
+        <section id="page-news" class="page">
+            <div class="py-12 px-4">
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-12 reveal">
+                        <h1 class="font-display text-3xl sm:text-4xl font-bold mb-4">Noticias</h1>
+                        <p class="text-gray-400">Anuncios del clan</p>
+                    </div>
+                    <div class="space-y-6">
+                        <article class="card overflow-hidden reveal">
+                            <div class="md:flex">
+                                <div class="md:w-1/3 h-48 md:h-auto bg-gradient-to-br from-orange-600 to-red-700 flex items-center justify-center">
+                                    <svg class="w-16 h-16 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="p-6 md:w-2/3">
+                                    <div class="flex items-center gap-2 text-xs text-orange-500 mb-2">
+                                        <span>15 Enero 2025</span>
+                                        <span class="w-1 h-1 rounded-full bg-gray-600"></span>
+                                        <span>Anuncio</span>
+                                    </div>
+                                    <h2 class="font-display text-xl font-bold mb-2">Clan Creado Oficialmente</h2>
+                                    <p class="text-gray-400 text-sm">Hoy marcamos el inicio de JG Oficial en Free Fire. ¡Objetivo: Nivel 5 para fin de mes!</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="card overflow-hidden reveal reveal-delay-1">
+                            <div class="md:flex">
+                                <div class="md:w-1/3 h-48 md:h-auto bg-gradient-to-br from-blue-600 to-purple-700 flex items-center justify-center">
+                                    <svg class="w-16 h-16 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="p-6 md:w-2/3">
+                                    <div class="flex items-center gap-2 text-xs text-blue-400 mb-2">
+                                        <span>Próximamente</span>
+                                        <span class="w-1 h-1 rounded-full bg-gray-600"></span>
+                                        <span>Evento</span>
+                                    </div>
+                                    <h2 class="font-display text-xl font-bold mb-2">Primera Copa JG</h2>
+                                    <p class="text-gray-400 text-sm">Preparamos nuestro primer torneo interno con premios. ¡Inscríbete en la sección Torneos!</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="card overflow-hidden reveal reveal-delay-2">
+                            <div class="md:flex">
+                                <div class="md:w-1/3 h-48 md:h-auto bg-gradient-to-br from-green-600 to-teal-700 flex items-center justify-center">
+                                    <svg class="w-16 h-16 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="p-6 md:w-2/3">
+                                    <div class="flex items-center gap-2 text-xs text-green-400 mb-2">
+                                        <span>20 Enero 2025</span>
+                                        <span class="w-1 h-1 rounded-full bg-gray-600"></span>
+                                        <span>Logro</span>
+                                    </div>
+                                    <h2 class="font-display text-xl font-bold mb-2">¡50 Miembros Alcanzados!</h2>
+                                    <p class="text-gray-400 text-sm">Hemos llegado a 50 integrantes. Gracias a todos por formar parte de esta familia.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section id="page-about" class="page">
+            <div class="py-12 px-4">
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-12 reveal">
+                        <h1 class="font-display text-3xl sm:text-4xl font-bold mb-4">Sobre Nosotros</h1>
+                        <p class="text-gray-400">La historia de JG Oficial</p>
+                    </div>
+
+                    <div class="card p-6 sm:p-8 mb-8 reveal">
+                        <h2 class="font-display text-xl font-bold mb-4 text-orange-500">Nuestro Inicio</h2>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            JG Oficial nacio en enero de 2025 con una idea simple: crear un clan donde 
+                            jugadores de Free Fire puedan crecer juntos, sin la presion de ser "profesionales" 
+                            desde el primer dia.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed">
+                            Comenzamos siendo solo un grupo de amigos, pero rapidamente nos dimos cuenta 
+                            de que habia muchos jugadores buscando exactamente lo mismo: un lugar donde 
+                            jugar en equipo, mejorar y pasarla bien.
+                        </p>
+                    </div>
+
+                    <div class="card p-6 sm:p-8 mb-8 reveal reveal-delay-1">
+                        <h2 class="font-display text-xl font-bold mb-4 text-orange-500">Nuestra Mision</h2>
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            Construir una comunidad solida de jugadores hispanohablantes que compartan 
+                            los valores de respeto, trabajo en equipo y mejora continua.
+                        </p>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-lg bg-orange-500/10 border border-orange-500/20">
+                                <h4 class="font-semibold mb-2">Respeto</h4>
+                                <p class="text-sm text-gray-400">Cero toxicidad. Todos merecen respeto.</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-orange-500/10 border border-orange-500/20">
+                                <h4 class="font-semibold mb-2">Equipo</h4>
+                                <p class="text-sm text-gray-400">Ganamos y perdemos juntos.</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-orange-500/10 border border-orange-500/20">
+                                <h4 class="font-semibold mb-2">Mejora</h4>
+                                <p class="text-sm text-gray-400">Cada dia buscamos ser mejores.</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-orange-500/10 border border-orange-500/20">
+                                <h4 class="font-semibold mb-2">Diversion</h4>
+                                <p class="text-sm text-gray-400">Al final del dia, es un juego.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 sm:p-8 reveal reveal-delay-2">
+                        <h2 class="font-display text-xl font-bold mb-4 text-orange-500">Metas 2025</h2>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Alcanzar nivel 5 de clan
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Mantener 50+ miembros activos
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Organizar 12 torneos internos
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-orange-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Participar en torneos externos
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RULES PAGE -->
+        <section id="page-rules" class="page">
+            <div class="py-12 px-4">
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-12 reveal">
+                        <h1 class="font-display text-3xl sm:text-4xl font-bold mb-4">Reglas del Clan</h1>
+                        <p class="text-gray-400">Normas basicas para mantener el orden</p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="card p-6 reveal">
+                            <h3 class="font-display text-lg font-bold mb-4 text-orange-500">Comportamiento</h3>
+                            <div class="space-y-4">
+                                <div class="rule-item">
+                                    <h4 class="font-semibold mb-1">1. Respeto ante todo</h4>
+                                    <p class="text-gray-400 text-sm">Trata a todos los miembros con respeto. Insultos, discriminacion o acoso no seran tolerados.</p>
+                                </div>
+                                <div class="rule-item">
+                                    <h4 class="font-semibold mb-1">2. Sin toxicidad</h4>
+                                    <p class="text-gray-400 text-sm">Evita comportamientos toxicos dentro y fuera del juego. Representamos al clan.</p>
+                                </div>
+                                <div class="rule-item">
+                                    <h4 class="font-semibold mb-1">3. Comunicacion sana</h4>
+                                    <p class="text-gray-400 text-sm">Usa el chat del clan de forma apropiada. No spam ni contenido inapropiado.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card p-6 reveal reveal-delay-1">
+                            <h3 class="font-display text-lg font-bold mb-4 text-orange-500">Actividad</h3>
+                            <div class="space-y-4">
+                                <div class="rule-item">
+                                    <h4 class="font-semibold mb-1">4. Ser activo</h4>
+                                    <p class="text-gray-400 text-sm">Conectarse al menos 3 veces por semana. Inactividad de 7 dias = expulsion.</p>
+                                </div>
+                                <div class="rule-item">
+                                    <h4 class="font-semibold mb-1">5. Avisar ausencias</h4>
+                                    <p class="text-gray-400 text-sm">Si vas a estar ausente, avisa a un lider para no ser expulsado.</p>
+                                </div>
+                                <div class="rule-item">
+                                    <h4 class="font-semibold mb-1">6. Participar en eventos</h4>
+                                    <p class="text-gray-400 text-sm">Intenta participar en al menos 1 torneo o evento al mes.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card p-6 reveal reveal-delay-2">
+                            <h3 class="font-display text-lg font-bold mb-4 text-orange-500">Juego</h3>
+                            <div class="space-y-4">
+                                <div class="rule-item">
+                                    <h4 class="font-semibold mb-1">7. Jugar en equipo</h4>
+                                    <p class="text-gray-400 text-sm">Free Fire es un juego de equipo. Coordina con tu squad y no juegues solo.</p>
+                                </div>
+                                <div class="rule-item">
+                                    <h4 class="font-semibold mb-1">8. Sin hacks ni trampas</h4>
+                                    <p class="text-gray-400 text-sm">Uso de hacks = expulsion inmediata y reporte a Garena.</p>
+                                </div>
+                                <div class="rule-item">
+                                    <h4 class="font-semibold mb-1">9. Compartir loot</h4>
+                                    <p class="text-gray-400 text-sm">El loot del botin es para quien lo necesite, no para quien llegue primero.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card p-6 reveal reveal-delay-3">
+                            <h3 class="font-display text-lg font-bold mb-4 text-orange-500">Sanciones</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm">
+                                    <thead>
+                                        <tr class="text-left text-gray-500 border-b border-gray-800">
+                                            <th class="pb-3">Falta</th>
+                                            <th class="pb-3">Sancion</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-gray-300">
+                                        <tr class="border-b border-gray-800/50">
+                                            <td class="py-3">Inactividad sin aviso</td>
+                                            <td class="py-3 text-yellow-500">Advertencia / Expulsion</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-800/50">
+                                            <td class="py-3">Comportamiento toxico</td>
+                                            <td class="py-3 text-orange-500">Advertencia</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-800/50">
+                                            <td class="py-3">Toxicidad reincidente</td>
+                                            <td class="py-3 text-red-500">Expulsion</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3">Uso de hacks</td>
+                                            <td class="py-3 text-red-500">Expulsion inmediata</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT PAGE - VERSIÓN ACTUALIZADA CON GOOGLE SHEETS -->
+        <section id="page-contact" class="page">
+            <div class="py-12 px-4">
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-12 reveal">
+                        <h1 class="font-display text-3xl sm:text-4xl font-bold mb-4">Contacto</h1>
+                        <p class="text-gray-400">Quieres unirte? Contactanos</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Formulario - AHORA FUNCIONAL CON GOOGLE SHEETS -->
+                        <div class="card p-6 sm:p-8 reveal">
+                            <h2 class="font-display text-xl font-bold mb-6">Solicitar Ingreso</h2>
+                            
+                            <!-- Loading indicator -->
+                            <div id="formLoading" class="hidden mb-4 p-4 rounded-lg bg-orange-500/10 border border-orange-500/30">
+                                <div class="flex items-center justify-center gap-3">
+                                    <div class="spinner"></div>
+                                    <span class="text-orange-400">Enviando solicitud...</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Success message -->
+                            <div id="formSuccess" class="hidden mb-4 p-4 rounded-lg bg-green-500/10 border border-green-500/30">
+                                <div class="text-green-400 text-center mb-3">
+                                    ✅ ¡Solicitud enviada correctamente!
+                                </div>
+                                <div class="bg-green-500/20 p-3 rounded-lg text-center">
+                                    <p class="text-white text-sm mb-2">📱 Únete a nuestro grupo de WhatsApp:</p>
+                                    <a href="https://chat.whatsapp.com/TU_ENLACE_DE_GRUPO_AQUI" 
+                                       target="_blank" 
+                                       class="inline-block bg-green-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-600 transition-colors">
+                                        Click para unirse al grupo
+                                    </a>
+                                    <p class="text-gray-300 text-xs mt-2">(El enlace expira en 7 días)</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Error message -->
+                            <div id="formError" class="hidden mb-4 p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-center">
+                                ❌ Error al enviar. Por favor, intenta nuevamente.
+                            </div>
+                            
+                            <form id="contactForm" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2" for="ign">Tu IGN (Nombre en Free Fire) *</label>
+                                    <input 
+                                        type="text" 
+                                        id="ign" 
+                                        name="ign"
+                                        class="w-full px-4 py-3 rounded-lg bg-gray-900/50 border border-gray-700 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-all"
+                                        placeholder="Tu nombre en el juego"
+                                        required
+                                    >
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium mb-2" for="level">Nivel en Free Fire *</label>
+                                    <input 
+                                        type="number" 
+                                        id="level" 
+                                        name="level"
+                                        class="w-full px-4 py-3 rounded-lg bg-gray-900/50 border border-gray-700 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-all"
+                                        placeholder="Ej: 45"
+                                        min="1"
+                                        max="80"
+                                        required
+                                    >
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium mb-2" for="whatsapp">WhatsApp (para enviarte el enlace del grupo) *</label>
+                                    <input 
+                                        type="tel" 
+                                        id="whatsapp" 
+                                        name="whatsapp"
+                                        class="w-full px-4 py-3 rounded-lg bg-gray-900/50 border border-gray-700 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-all"
+                                        placeholder="Ej: 5491122334455"
+                                        required
+                                    >
+                                    <p class="text-xs text-gray-500 mt-1">Incluye código de país sin + ni espacios</p>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium mb-2" for="message">¿Por qué quieres unirte? *</label>
+                                    <textarea 
+                                        id="message" 
+                                        name="message"
+                                        rows="4"
+                                        class="w-full px-4 py-3 rounded-lg bg-gray-900/50 border border-gray-700 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-all resize-none"
+                                        placeholder="Cuéntanos sobre ti, tu experiencia y por qué quieres ser parte del clan..."
+                                        required
+                                    ></textarea>
+                                </div>
+                                
+                                <button type="submit" id="submitBtn" class="btn-primary w-full">
+                                    Enviar Solicitud
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Resto de la columna (redes sociales y requisitos) - SIN CAMBIOS -->
+                        <div class="reveal reveal-delay-1">
+                            <div class="card p-6 sm:p-8 mb-6">
+                                <h2 class="font-display text-xl font-bold mb-6">Redes Sociales</h2>
+                                <div class="space-y-4">
+                                    <a href="#" class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-800/50 transition-colors group">
+                                        <div class="social-icon">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold group-hover:text-orange-500 transition-colors">Discord</div>
+                                            <div class="text-sm text-gray-500">Únete a nuestro servidor</div>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-800/50 transition-colors group">
+                                        <div class="social-icon">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold group-hover:text-orange-500 transition-colors">Instagram</div>
+                                            <div class="text-sm text-gray-500">@jg_oficial</div>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-800/50 transition-colors group">
+                                        <div class="social-icon">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold group-hover:text-orange-500 transition-colors">YouTube</div>
+                                            <div class="text-sm text-gray-500">JG Oficial Gaming</div>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-800/50 transition-colors group">
+                                        <div class="social-icon">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold group-hover:text-orange-500 transition-colors">Telegram</div>
+                                            <div class="text-sm text-gray-500">Canal de anuncios</div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="card p-6">
+                                <h3 class="font-display text-lg font-bold mb-4">Requisitos</h3>
+                                <ul class="space-y-2 text-sm text-gray-400">
+                                    <li class="flex items-center gap-2">
+                                        <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        Nivel 20+ en Free Fire
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        Ser activo (3+ dias por semana)
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        Tener microfono (recomendado)
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        Buena actitud
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-8 px-4 mt-12">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded bg-gradient-to-br from-orange-500 to-yellow-500 flex items-center justify-center">
+                    <span class="font-display font-bold text-sm text-black">JG</span>
+                </div>
+                <span class="font-display font-bold">JG Oficial</span>
+            </div>
+            <p class="text-gray-500 text-sm">2025 JG Oficial. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // CONFIGURACIÓN - ¡REEMPLAZA ESTOS VALORES!
+        // ============================================
+        const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxKrxsHPB7dI5bHsY9vNxw_txyC1x_WLWf9t9XWRnVYygifpLHHzp93JSE0gDzErHjGvQ/exec';
+        const WHATSAPP_GROUP_LINK = 'https://chat.whatsapp.com/GokLEfg2YRFAow9czjx6xi'; // ⚠️ REEMPLAZA ESTO
+
+        // Data para miembros y ranking (igual que antes)
+        const deansData = [
+            { initials: 'D1', name: 'Decano_1', role: 'Decano', code: '003' },
+            { initials: 'D2', name: 'Decano_2', role: 'Decano', code: '004' },
+            { initials: 'D3', name: 'Decano_3', role: 'Decano', code: '005' }
+        ];
+
+        // Miembros (45 miembros con códigos 006-050)
+        const membersData = [];
+        for (let i = 6; i <= 50; i++) {
+            const code = i.toString().padStart(3, '0');
+            membersData.push({
+                initials: `M${i-5}`,
+                name: `Miembro_${code}`,
+                role: 'Miembro',
+                code: code
+            });
+        }
+
+        // Ranking Data
+        const rankingData = [
+            { rank: 1, name: 'jhendy', initials: 'JH', code: '001', booyahs: 45, kills: 120, points: 1890 },
+            { rank: 2, name: 'EG BOSS505', initials: 'EG', code: '002', booyahs: 38, kills: 110, points: 1250 },
+            { rank: 3, name: 'Decano_1', initials: 'D1', code: '003', booyahs: 30, kills: 95, points: 980 },
+            { rank: 4, name: 'Decano_2', initials: 'D2', code: '004', booyahs: 28, kills: 88, points: 920 },
+            { rank: 5, name: 'Decano_3', initials: 'D3', code: '005', booyahs: 25, kills: 82, points: 850 },
+            { rank: 6, name: 'Miembro_006', initials: 'M1', code: '006', booyahs: 22, kills: 75, points: 780 },
+            { rank: 7, name: 'Miembro_007', initials: 'M2', code: '007', booyahs: 20, kills: 70, points: 720 },
+            { rank: 8, name: 'Miembro_008', initials: 'M3', code: '008', booyahs: 18, kills: 65, points: 680 },
+            { rank: 9, name: 'Miembro_009', initials: 'M4', code: '009', booyahs: 16, kills: 60, points: 620 },
+            { rank: 10, name: 'Miembro_010', initials: 'M5', code: '010', booyahs: 15, kills: 55, points: 580 }
+        ];
+
+        // Initialize deans container
+        function initDeansContainer() {
+            const container = document.getElementById('deans-container');
+            if (!container) return;
+            
+            container.innerHTML = deansData.map(dean => `
+                <div class="card p-5 flex items-center gap-4">
+                    <div class="member-avatar text-base">${dean.initials}</div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <h4 class="font-semibold">${dean.name}</h4>
+                            <span class="rank-badge text-xs">Decano</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Código #${dean.code}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize members grid
+        function initMembersGrid() {
+            const grid = document.getElementById('members-grid');
+            if (!grid) return;
+            
+            grid.innerHTML = membersData.map(member => `
+                <div class="card p-4 flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gray-600 to-gray-800 flex items-center justify-center font-display text-sm">${member.initials}</div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h4 class="font-semibold text-sm">${member.name}</h4>
+                            <span class="text-xs text-gray-500">#${member.code}</span>
+                        </div>
+                        <p class="text-gray-500 text-xs">${member.role}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize ranking table
+        function initRankingTable() {
+            const tbody = document.getElementById('ranking-table-body');
+            if (!tbody) return;
+            
+            tbody.innerHTML = rankingData.map((p, i) => `
+                <tr class="border-b border-gray-800/50 hover:bg-gray-800/30">
+                    <td class="p-4 font-bold ${i < 3 ? 'text-yellow-500' : 'text-gray-500'}">${p.rank}</td>
+                    <td class="p-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gray-600 to-gray-800 flex items-center justify-center text-xs font-display">${p.initials}</div>
+                            <span>${p.name}</span>
+                        </div>
+                    </td>
+                    <td class="p-4 text-center text-gray-400">#${p.code}</td>
+                    <td class="p-4 text-center text-green-400">${p.booyahs}</td>
+                    <td class="p-4 text-center text-red-400">${p.kills}</td>
+                    <td class="p-4 text-right font-bold text-orange-400">${p.points}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Navigation
+        function navigateTo(pageId) {
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                setTimeout(() => {
+                    targetPage.classList.add('active');
+                    initRevealAnimations();
+                }, 50);
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile menu
+        function closeMobileMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (hamburger && mobileMenu) {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Reveal animations
+        function initRevealAnimations() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            reveals.forEach(reveal => {
+                observer.observe(reveal);
+            });
+        }
+
+        // Particles
+        function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let animationId = null;
+            
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            function createParticle() {
+                return {
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.max(1, Math.random() * 2),
+                    speedX: (Math.random() - 0.5) * 0.5,
+                    speedY: (Math.random() - 0.5) * 0.5,
+                    opacity: Math.random() * 0.5 + 0.2
+                };
+            }
+            
+            function initParticlesArray() {
+                particles = [];
+                const particleCount = Math.min(80, Math.floor((canvas.width * canvas.height) / 15000));
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(createParticle());
+                }
+            }
+            
+            function animate() {
+                if (!ctx || !canvas) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                particles.forEach(p => {
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+                    if (p.y < 0) p.y = canvas.height;
+                    if (p.y > canvas.height) p.y = 0;
+                    
+                    const radius = Math.max(0.5, p.size);
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255, 107, 0, ' + p.opacity + ')';
+                    ctx.fill();
+                });
+                
+                animationId = requestAnimationFrame(animate);
+            }
+            
+            // Check for reduced motion preference
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            
+            if (!prefersReducedMotion) {
+                resize();
+                initParticlesArray();
+                animate();
+                
+                window.addEventListener('resize', () => {
+                    resize();
+                    initParticlesArray();
+                });
+            }
+        }
+
+        // Form handling con Google Sheets - ¡AHORA FUNCIONAL!
+        function initForm() {
+            const form = document.getElementById('contactForm');
+            const loadingDiv = document.getElementById('formLoading');
+            const successDiv = document.getElementById('formSuccess');
+            const errorDiv = document.getElementById('formError');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (!form) return;
+
+            // Actualizar el enlace de WhatsApp en el mensaje de éxito
+            const successLink = successDiv.querySelector('a');
+            if (successLink) {
+                successLink.href = WHATSAPP_GROUP_LINK;
+            }
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // Validar campos requeridos
+                const ign = document.getElementById('ign').value.trim();
+                const level = document.getElementById('level').value.trim();
+                const whatsapp = document.getElementById('whatsapp').value.trim();
+                const message = document.getElementById('message').value.trim();
+                
+                if (!ign || !level || !whatsapp || !message) {
+                    alert('Por favor completa todos los campos requeridos (*)');
+                    return;
+                }
+                
+                // Validar formato básico de WhatsApp (solo números)
+                if (!/^\d+$/.test(whatsapp)) {
+                    alert('El número de WhatsApp debe contener solo dígitos');
+                    return;
+                }
+                
+                // Mostrar loading
+                loadingDiv.classList.remove('hidden');
+                successDiv.classList.add('hidden');
+                errorDiv.classList.add('hidden');
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                
+                // Preparar datos
+                const formData = {
+                    ign: ign,
+                    nivel: level,
+                    whatsapp: whatsapp,
+                    mensaje: message
+                };
+                
+                try {
+                    // Enviar a Google Sheets
+                    const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors', // Importante para Google Apps Script
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    // Como usamos no-cors, no podemos ver la respuesta directamente
+                    // Asumimos que fue exitoso si no hay error
+                    
+                    // Mostrar éxito
+                    loadingDiv.classList.add('hidden');
+                    successDiv.classList.remove('hidden');
+                    
+                    // Resetear formulario
+                    form.reset();
+                    
+                } catch (error) {
+                    console.error('Error:', error);
+                    
+                    // Mostrar error
+                    loadingDiv.classList.add('hidden');
+                    errorDiv.classList.remove('hidden');
+                    
+                } finally {
+                    // Restaurar botón
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    
+                    // Ocultar mensajes después de 10 segundos
+                    setTimeout(() => {
+                        successDiv.classList.add('hidden');
+                        errorDiv.classList.add('hidden');
+                    }, 10000);
+                }
+            });
+        }
+
+        // Navbar scroll effect
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            if (!navbar) return;
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // Hamburger toggle
+        function initHamburger() {
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (hamburger && mobileMenu) {
+                hamburger.addEventListener('click', () => {
+                    hamburger.classList.toggle('active');
+                    mobileMenu.classList.toggle('open');
+                    
+                    if (mobileMenu.classList.contains('open')) {
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        document.body.style.overflow = '';
+                    }
+                });
+            }
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            initDeansContainer();
+            initMembersGrid();
+            initRankingTable();
+            initParticles();
+            initForm(); // Formulario ahora funcional
+            initNavbar();
+            initHamburger();
+            initRevealAnimations();
+        });
+    </script>
+</body>
+</html>
